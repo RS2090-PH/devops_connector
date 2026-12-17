@@ -8,6 +8,32 @@ Observed 2026-12-17 in the connected ChatGPT GitHub integration. Connector relea
 
 Git repository, file, branch, commit, pull request and code search capabilities are in scope. Identity and discovery are supporting capabilities. Standalone issues, reactions, Actions, artifacts and unrelated services are outside the initial Azure DevOps Git scope; PR-specific comments and review operations remain relevant. No dedicated repository creation or branch deletion tool was observed; these are potential extensions, not established parity requirements. Generic fetch supports allowlisted GET endpoints only, including repository directories, Git data and branch policy reads subject to permissions. Binary handling differs by tool; generic fetch rejects non-UTF-8 and oversized responses. Code search is default-branch only. Atomic multi-file changes use blob/tree/commit/ref operations; a single Azure DevOps push may simplify this workflow, subject to RM-002 verification. Expected-head checks, pagination, compact responses and explicit error outcomes are important.
 
+## Functional requirements matrix
+
+Required denotes baseline Git functionality; Supporting enables access; Conditional requires Azure-specific relevance and feasibility analysis; Excluded is outside scope. Mixed-purpose tools are restricted to Git/PR context. These groups are not final MCP tool names. Each exposed tool is assigned once; read/write classification is in the inventory.
+
+| Capability | Scope | Observed tools | RM-002 design direction |
+| --- | --- | --- | --- |
+| Identity/discovery | Supporting | `get_profile`, `get_user_login`, `list_installations`, `list_installed_accounts`, `list_user_org_memberships`, `list_user_orgs` | Resolve authorized context. |
+| Repositories | Required | `get_repo`, `get_repo_collaborator_permission`, `list_repositories`, `list_repositories_by_affiliation`, `list_repositories_by_installation`, `search_installed_repositories_streaming`, `search_installed_repositories_v2`, `search_repositories` | Consolidate discovery and filters. |
+| File/directory reads | Required | `fetch_file`, `fetch_blob`, `fetch` | Typed reads at explicit ref; bounded directory and Git metadata. |
+| Atomic writes | Required | `create_file`, `update_file`, `delete_file`, `create_blob`, `create_tree`, `create_commit`, `update_ref` | Shared atomic changeset with expected head, if supported. |
+| Branches | Required | `search_branches`, `create_branch` | Filter and create from explicit source. |
+| Commits | Required | `fetch_commit`, `compare_commits`, `search_commits` | Metadata, history and comparison. |
+| Code search | Required | `search` | Document indexing and branch limits. |
+| PR inspection | Required | `fetch_pr`, `get_pr_info`, `search_prs`, `get_users_recent_prs_in_repo`, `fetch_pr_patch`, `fetch_pr_file_patch`, `get_pr_diff`, `list_pr_changed_filenames`, `fetch_pr_comments`, `list_pull_request_reviews`, `list_pull_request_review_threads` | Consolidate detail levels, diffs and pagination. |
+| PR lifecycle | Required | `create_pull_request`, `update_pull_request`, `convert_pull_request_to_draft`, `mark_pull_request_ready_for_review`, `merge_pull_request`, `enable_auto_merge` | Explicit transitions and policy-aware completion. |
+| PR discussion/review | Required | `add_review_to_pr`, `dismiss_pull_request_review`, `request_pull_request_reviewers`, `remove_pull_request_reviewers`, `add_comment_to_issue`, `reply_to_review_comment`, `update_review_comment`, `resolve_review_thread`, `unresolve_review_thread`, `update_issue_comment`, `fetch_issue_comments` | Top-level and inline discussions, reviewers and decisions. |
+| PR metadata/status | Conditional | `label_pr`, `add_issue_assignees`, `remove_issue_assignees`, `add_issue_labels`, `remove_issue_label`, `update_issue`, `fetch_issue`, `lock_issue_conversation`, `unlock_issue_conversation`, `get_commit_combined_status` | PR-only equivalents; no standalone issue or CI management. |
+| Issues | Excluded | `create_issue`, `list_recent_issues`, `search_issues` | Outside scope. |
+| Reactions | Excluded | `add_reaction_to_issue_comment`, `add_reaction_to_pr`, `add_reaction_to_pr_review_comment`, `get_issue_comment_reactions`, `get_pr_reactions`, `get_pr_review_comment_reactions`, `remove_reaction_from_issue_comment`, `remove_reaction_from_pr`, `remove_reaction_from_pr_review_comment` | Outside scope. |
+| Actions/artifacts | Excluded | `download_workflow_artifact`, `fetch_commit_workflow_runs`, `fetch_workflow_job_logs`, `fetch_workflow_job_steps`, `fetch_workflow_run_artifacts`, `fetch_workflow_run_jobs`, `rerun_failed_workflow_run_jobs`, `rerun_workflow_job` | Outside scope. |
+| Attachments | Conditional | `download_user_content` | Evaluate only for PR discussions. |
+
+## Consolidation requirements
+
+Prefer typed bounded operations over a generic HTTP proxy. Consolidate overlapping discovery and detail tools; use a shared atomic commit path for file writes if supported. Separate reads and writes, enforce resource authorization, preserve expected-head checks, distinguish definitive rejection from unknown outcomes, and return compact paginated results with explicit truncation. Repository creation and branch deletion are extensions rather than observed dedicated parity tools. Azure API support, permissions, indexing, binary limits, review semantics and policy enforcement remain RM-002 questions. No final tool design is approved by this matrix.
+
 ## Observed tool contracts
 
 The following inventory preserves the exposed tool names and parameter/response declarations (including documentation comments). Category grouping is analytical; mixed-purpose tools may span categories. Read/write classification is based on the operation contract, not a live mutation test.
@@ -4421,3 +4447,16 @@ repositories: { [key: string]: any }[],
 ## Runtime evidence and limitations
 
 The current project has successfully used file creation and update, file retrieval, commit retrieval, and branch creation. File updates return commit and content SHAs; commit retrieval returns normalized metadata and diff rather than raw Git tree metadata. Branch search returned master before initialization. Other tool behavior remains schema-derived unless separately verified. No destructive tests were performed. The connector version is confirmed by the user-provided app details screenshot; the tool metadata itself does not expose a release version.
+
+### Representative read-only checks (2026-12-17)
+
+- All 89 unique inventory names matched the exposed tools; all are assigned exactly once in the matrix.
+- `compare_commits`: develop versus RM-001 returned ahead 5, behind 0 and six changed paths at check time.
+- `search_branches`: rm-001 returned the expected feature branch and opaque cursor MQ; continuation not tested.
+- `list_pr_changed_filenames`: closed PR #1 returned three recorded paths, not the current branch diff.
+- `search_prs`: repository-scoped closed search returned three results.
+- `fetch`: contents/Docs at develop returned five entries; raw Git commit/ref reads supplied tree/head SHAs during synchronization.
+- `fetch_file`: explicit branch reads retrieved roadmap, governance and research documents. Prior `get_pr_info` verified closed/unmerged PR state.
+- Prior authorized repository work demonstrated atomic tree creation, commit creation and expected-head ref update. Stale-head rejection was not tested.
+
+No new live mutations were performed for capability testing. Write contracts, permission failures, binary limits, search completeness, pagination continuation and concurrency rejection are not exhaustively tested. Carry these limits into RM-002 and later validation.
