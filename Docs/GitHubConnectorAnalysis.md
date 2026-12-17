@@ -2,7 +2,7 @@
 
 ## Baseline
 
-Observed 2026-12-17 in the connected ChatGPT GitHub integration. Connector release/version: **not exposed by the available tool metadata; unverified**. Do not confuse the GitHub REST API version 2022-11-28 (referenced in some contracts) with the connector version. This dated inventory is the reproducible capability baseline. 89 exposed tools were inspected. The inventory describes exposed contracts, not exhaustive runtime testing.
+Observed 2026-12-17 in the connected ChatGPT GitHub integration. Connector release/version: **0.1.13-77c10e110b37** (verified from the user-provided ChatGPT GitHub app details screenshot dated 2026-12-17; developer: OpenAI). Do not confuse the GitHub REST API version 2022-11-28 (referenced in some contracts) with the connector version. This dated inventory is the reproducible capability baseline. 89 exposed tools were inspected. The inventory describes exposed contracts, not exhaustive runtime testing.
 
 ## Scope and findings
 
@@ -4420,4 +4420,4 @@ repositories: { [key: string]: any }[],
 
 ## Runtime evidence and limitations
 
-The current project has successfully used file creation and update, file retrieval, commit retrieval, and branch creation. File updates return commit and content SHAs; commit retrieval returns normalized metadata and diff rather than raw Git tree metadata. Branch search returned master before initialization. Other tool behavior remains schema-derived unless separately verified. No destructive tests were performed. Connector version remains an open metadata gap.
+The current project has successfully used file creation and update, file retrieval, commit retrieval, and branch creation. File updates return commit and content SHAs; commit retrieval returns normalized metadata and diff rather than raw Git tree metadata. Branch search returned master before initialization. Other tool behavior remains schema-derived unless separately verified. No destructive tests were performed. The connector version is confirmed by the user-provided app details screenshot; the tool metadata itself does not expose a release version.
