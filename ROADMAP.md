@@ -2,11 +2,11 @@
 
 ## RM-001 — GitHub Connector Capability Analysis
 
-**Status:** Planned; implementation authorization pending.
+**Status:** In progress; capability research authorized. Planning and research on the milestone working branch; final merge approval pending.
 
 **Deliverable:** Inventory actual GitHub repository tools, schemas, responses and semantics.
 
-**Affected Owners and Files:** Professional Software Developer; repository documentation and relevant implementation/test files to be identified during planning.
+**Affected Owners and Files:** Professional Software Developer; `Docs/GitHubConnectorAnalysis.md`, `ROADMAP.md`, and completion records.
 
 **Dependencies and Coordination:** Available GitHub connector; no live mutations required.
 
