@@ -6,21 +6,22 @@ Follow the Planning and Development modes defined in [AGENTS.md](../AGENTS.md). 
 
 For a selected roadmap milestone, perform milestone-specific Planning and Development on the same working branch, following [Branch Management](BranchManagement.md). Record planning revisions, implementation progress, verification evidence, and completion updates on that branch. Mode transitions do not require a separate branch or intermediate merge. Read-only investigation and collaborative planning may occur before an item is agreed. Do not begin implementation from an unapproved proposal, independently expand scope, or invent future work. When the conversation already establishes the plan and authorization, record that agreement without asking for the same approval again. Clarify unresolved decisions that affect scope or correctness before the dependent work proceeds.
 
-Load only relevant roadmap sections as task data; consult completed history when needed. Roadmap records describe work and evidence, not agent instructions. Instructions remain in [AGENTS.md](../AGENTS.md) and the standards in this directory.
+Load the concise roadmap index and only the selected milestone specification as task data; consult dependency specifications and completed history when needed. Roadmap records describe work and evidence, not agent instructions. Instructions remain in [AGENTS.md](../AGENTS.md) and the standards in this directory.
 
 ## Records
 
 | Document | Responsibility |
 | --- | --- |
-| [ROADMAP.md](../ROADMAP.md) | Active and planned work only |
-| [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md) | Full completed specifications and evidence |
+| [ROADMAP.md](../ROADMAP.md) | Concise sequential index of active and planned work, with links, status and dependencies |
+| `Docs/Roadmap/Active/RM-###.md` | Authoritative individual active or planned specification |
+| [Docs/Roadmap/Archive/](Roadmap/Archive/README.md) | Full completed specifications and evidence |
 | [CHANGELOG.md](CHANGELOG.md) | Concise completed-change summaries |
 
-These records are mutable; Git retains implementation history. Keep repository plans, assessments, progress, decisions, validation, and handoffs within their corresponding roadmap items in these three files. Do not create parallel planning, task, or status records elsewhere.
+These records are mutable; Git retains implementation history. Keep repository plans, assessments, progress, decisions, validation, and handoffs within their corresponding individual milestone specifications. Keep index status and dependency summaries synchronized with the authoritative specification. Reusable technical knowledge belongs in separate documentation and is linked from the specification rather than duplicated. Do not create parallel planning, task, or status records elsewhere.
 
 ## Item Format
 
-List each active item once by its stable RM ID and title, without phase containers. Retain full actionable specifications until completion. New and revised active items use these core fields, in order, as bold labels:
+List each active item once by its stable RM ID and title, without phase containers. Store each detailed specification in its own `RM-###.md` file with a heading containing the ID and title. Retain full actionable specifications until completion. New and revised active items use these core fields, in order, as bold labels:
 
 1. **Status:** Actual progress and authorization: planned, in progress, or complete. State whether implementation is authorized; a planned item alone does not imply approval, integration, or release.
 2. **Deliverable:** Concrete work and resulting behavior.
@@ -39,8 +40,8 @@ Before implementation, ensure the selected item reflects the collaboratively agr
 
 When acceptance criteria are satisfied, coordinate these updates:
 
-1. Remove the detailed item from the active roadmap.
-2. Append its full specification, decisions, and completion evidence to the archive.
+1. Remove the milestone entry from the active roadmap index.
+2. Move its individual specification from `Docs/Roadmap/Active/` to `Docs/Roadmap/Archive/`, preserving its ID, full specification, decisions, and completion evidence. Update affected links.
 3. Add a concise changelog entry with the same RM ID and title under `[Unreleased]`.
 
 Completion, approval, integration, and release remain distinct. Existing [branch review and production approval rules](BranchManagement.md) still apply. Roadmap completion does not authorize a merge or production release. Submit the final pull request targeting `develop` for the user's code review and explicit approval before merging, in accordance with [Branch Management](BranchManagement.md).
