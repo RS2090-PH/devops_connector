@@ -39,6 +39,10 @@ Planning and Development are working modes, not separate branches. When beginnin
 - Return the affected work to Planning when a material scope change or unresolved design decision requires collaboration. Agree on and record the revised plan before resuming its implementation. Do not invent additional work or silently expand scope.
 - Honor an explicit request to return to Planning. After completing authorized work, start any new, unplanned work in Planning.
 
+### Final Review Gate
+
+After verification and roadmap completion updates, open the final pull request targeting `develop` for the user's code review. Do not merge until the user has explicitly approved the final changes after review. Implementation authorization, passing tests, and roadmap completion do not constitute merge approval. Address review feedback on the same working branch and obtain renewed approval for subsequent substantive changes.
+
 ## Repository Context
 
 This project develops an MCP connector for Azure DevOps repositories. Its implementation scope and architecture are established collaboratively through the roadmap.
