@@ -17,6 +17,10 @@ Use lowercase, hyphen-separated suffixes and one coherent change per branch. Pro
 
 After a release or hotfix, synchronize its changes back to `develop` through reviewed PRs from `release/*`, `hotfix/*`, or `main`. Do not lose production fixes when normal development resumes.
 
+## Planning and Development on a Working Branch
+
+For a selected roadmap milestone, create the appropriate working branch from its prescribed base when milestone-specific planning begins, or resume the existing branch. Commit planning artifacts, approved implementation, verification, and roadmap completion records to that same branch. Do not create separate planning and development branches or merge planning independently merely to switch modes. Returning to Planning for scope clarification retains the same branch. Read-only preliminary investigation and project-wide roadmap planning may precede branch creation. Existing approval, review, and integration requirements remain unchanged.
+
 ## Change Protocol
 
 Before tracked changes, choose the appropriate branch and read this policy. Inspect the working tree and preserve existing work. Refresh remote references before selecting the starting point when remote access is available; do not claim a local reference is current without checking.
