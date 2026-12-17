@@ -4,7 +4,6 @@ Active and planned milestones, in sequential order. Follow each link for the aut
 
 | ID | Milestone | Summary | Status | Dependencies |
 | --- | --- | --- | --- | --- |
-| [RM-001](Docs/Roadmap/Active/RM-001.md) | GitHub Connector Capability Analysis | Establish the functional baseline for connector parity by cataloging GitHub capabilities and limitations. | Planned | Available GitHub connector |
 | [RM-002](Docs/Roadmap/Active/RM-002.md) | Azure DevOps API Analysis | Map baseline capabilities to Azure DevOps Git APIs and identify limitations. | Planned | RM-001 |
 | [RM-003](Docs/Roadmap/Active/RM-003.md) | Technical Architecture | Define the connector architecture, technology stack, security boundaries and hosting strategy. | Planned | RM-001–002 |
 | [RM-004](Docs/Roadmap/Active/RM-004.md) | Development Environment | Establish a reproducible development and testing environment for the connector. | Planned | RM-003 |

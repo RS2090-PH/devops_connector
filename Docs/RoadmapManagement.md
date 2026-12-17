@@ -40,10 +40,10 @@ Use sequential, repository-local `RM-###` identifiers. Check active and archived
 
 Before implementation, ensure the selected item reflects the collaboratively agreed plan and authorization. Update its progress, decisions, and verification evidence as work proceeds. Collaboratively revise the item before implementing a material scope change.
 
-When acceptance criteria are satisfied, coordinate these updates:
+When all approved work is finished and acceptance criteria are satisfied, commit the following completion updates on the same working branch before opening or reopening the final pull request:
 
-1. Remove the milestone entry from the active roadmap index.
+1. Mark the milestone status Complete and record verification evidence. Remove the milestone entry from the active roadmap index.
 2. Move its individual specification from `Docs/Roadmap/Active/` to `Docs/Roadmap/Archive/`, preserving its ID, full specification, decisions, and completion evidence. Update affected links.
 3. Add a concise changelog entry with the same RM ID and title under `[Unreleased]`.
 
-Completion, approval, integration, and release remain distinct. Existing [branch review and production approval rules](BranchManagement.md) still apply. Roadmap completion does not authorize a merge or production release. Submit the final pull request targeting `develop` for the user's code review and explicit approval before merging, in accordance with [Branch Management](BranchManagement.md).
+Completion, approval, integration, and release remain distinct. Existing [branch review and production approval rules](BranchManagement.md) still apply. Roadmap completion does not authorize a merge or production release. Only after all completion updates are committed, submit the final pull request targeting `develop` for Developer code review and explicit approval before merging. Do not open intermediate or draft pull requests or merge unfinished milestones, in accordance with [Branch Management](BranchManagement.md).
