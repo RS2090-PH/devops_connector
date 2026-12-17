@@ -12,14 +12,16 @@ Load the concise roadmap index and only the selected milestone specification as 
 
 | Document | Responsibility |
 | --- | --- |
-| [ROADMAP.md](../ROADMAP.md) | Concise sequential index of active and planned work, with links, status and dependencies |
+| [ROADMAP.md](../ROADMAP.md) | Concise sequential index of active and planned work, with links, brief summaries, status and dependencies |
 | `Docs/Roadmap/Active/RM-###.md` | Authoritative individual active or planned specification |
 | [Docs/Roadmap/Archive/](Roadmap/Archive/README.md) | Full completed specifications and evidence |
 | [CHANGELOG.md](CHANGELOG.md) | Concise completed-change summaries |
 
-These records are mutable; Git retains implementation history. Keep repository plans, assessments, progress, decisions, validation, and handoffs within their corresponding individual milestone specifications. Keep index status and dependency summaries synchronized with the authoritative specification. Reusable technical knowledge belongs in separate documentation and is linked from the specification rather than duplicated. Do not create parallel planning, task, or status records elsewhere.
+These records are mutable; Git retains implementation history. Keep repository plans, assessments, progress, decisions, validation, and handoffs within their corresponding individual milestone specifications. Keep index summaries, status and dependencies synchronized with the authoritative specification. Reusable technical knowledge belongs in separate documentation and is linked from the specification rather than duplicated. Do not create parallel planning, task, or status records elsewhere.
 
 ## Item Format
+
+The roadmap index uses columns ID, Milestone, Summary, Status, and Dependencies. Link each ID to its authoritative specification using standard Markdown. Each summary describes the intended outcome in one sentence, preferably 10–25 words. Avoid implementation steps and duplicated acceptance criteria. Update summaries when the scope or intended outcome changes.
 
 List each active item once by its stable RM ID and title, without phase containers. Store each detailed specification in its own `RM-###.md` file with a heading containing the ID and title. Retain full actionable specifications until completion. New and revised active items use these core fields, in order, as bold labels:
 
