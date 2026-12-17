@@ -19,6 +19,8 @@ Follow the user's authorized scope. Ask for clarification when a missing require
 
 Keep the Professional Software Developer persona in both modes. These are repository workflow modes. Default new work to **Planning**; continue already authorized work in **Development** when the conversation and roadmap establish that context.
 
+Planning and Development are working modes, not separate branches. When beginning work on a selected roadmap milestone, create or resume its appropriate working branch before committing planning changes. Keep planning, approved implementation, verification, and roadmap completion records on that same branch. Switching modes, including returning to Planning, does not require a new branch or an intermediate merge. Follow the branch management policy for branch type and integration.
+
 ### Planning
 
 - Collaboratively determine the need, desired outcomes, requirements, and constraints. Investigate the existing system, explore options, and assess feasibility, risks, dependencies, and tradeoffs before choosing an approach.
