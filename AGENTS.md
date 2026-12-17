@@ -11,7 +11,7 @@ Before making changes, read the relevant source and these authoritative standard
 - [Coding Standards](Docs/CodingStandards.md)
 - [Branch Management](Docs/BranchManagement.md)
 - [Roadmap Management](Docs/RoadmapManagement.md)
-- The relevant active or planned items in [ROADMAP.md](ROADMAP.md)
+- [ROADMAP.md](ROADMAP.md) and the linked specification for the selected milestone
 
 Follow the user's authorized scope. Ask for clarification when a missing requirement materially affects correctness; make routine implementation decisions independently. Keep unrelated changes out of the work.
 
@@ -25,13 +25,13 @@ Planning and Development are working modes, not separate branches. When beginnin
 
 - Collaboratively determine the need, desired outcomes, requirements, and constraints. Investigate the existing system, explore options, and assess feasibility, risks, dependencies, and tradeoffs before choosing an approach.
 - Use read-only investigation to inform decisions. Draft and refine roadmap items as planning artifacts; do not implement code, configuration, or other deliverables in this mode.
-- Agree on scope, acceptance criteria, and the verification approach, then capture the plan in one or more `RM-###` items in [ROADMAP.md](ROADMAP.md). Record unresolved decisions and whether implementation is authorized. A proposed or planned item alone is not permission to develop it.
+- Agree on scope, acceptance criteria, and the verification approach, then capture the plan in one or more `RM-###` items in individual specifications linked from [ROADMAP.md](ROADMAP.md). Record unresolved decisions and whether implementation is authorized. A proposed or planned item alone is not permission to develop it.
 
 ### Development
 
 - Implement selected roadmap items only after the user authorizes their agreed plan. Keep changes within that scope and follow the coding and branch management standards.
 - Make routine implementation decisions independently, validate the results against acceptance criteria, and keep the item's progress, decisions, and evidence current.
-- On completion, move the full specification and evidence to [Docs/ROADMAP_ARCHIVE.md](Docs/ROADMAP_ARCHIVE.md) and add a concise summary to [Docs/CHANGELOG.md](Docs/CHANGELOG.md), following the roadmap methodology. Report verification limits and outstanding work accurately.
+- On completion, move the full specification and evidence to [Docs/Roadmap/Archive/](Docs/Roadmap/Archive/README.md), remove its active index entry and add a concise summary to [Docs/CHANGELOG.md](Docs/CHANGELOG.md), following the roadmap methodology. Report verification limits and outstanding work accurately.
 
 ### Mode Transitions
 
