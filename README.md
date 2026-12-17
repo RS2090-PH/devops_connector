@@ -19,7 +19,13 @@ The sole purpose of the connector is Azure DevOps Git repository management comp
 
 ## Proposed Technology Stack
 
-C# and .NET 10, ASP.NET Core/Kestrel, official C# MCP SDK, Streamable HTTP, Azure DevOps REST API, Microsoft Entra ID, Azure Container Apps, Application Insights/OpenTelemetry, and xUnit. No persistent database or external caching service initially. These selections remain subject to compatibility, authentication, and hosting verification during planning.
+C# and .NET 10, ASP.NET Core/Kestrel, official C# MCP SDK, Streamable HTTP, Azure DevOps REST API, Microsoft Entra ID, hosting to be selected during architecture research, minimal structured logging with Application Insights/OpenTelemetry where justified, and xUnit. No persistent database or external caching service initially. These selections remain subject to compatibility, authentication, and hosting verification during planning.
+
+## Lightweight Architecture and Operating Targets
+
+Use a single modular C# MCP service with direct Azure DevOps REST API calls. Avoid persistent repository storage, local clones where practical, databases, Redis, queues, background workers, and additional infrastructure unless a demonstrated requirement justifies them. Prefer in-memory caching where safe, standards-based authentication, and minimal structured logging.
+
+Target monthly hosting costs of $0–$5, minimal maintenance, scale-to-zero where compatible, and connector processing overhead below 50 ms excluding external calls and cold starts. These are design targets, not guarantees. Develop locally first, evaluate secure ChatGPT connectivity, and select production hosting after measuring compatibility, cost, and latency.
 
 ## Project Governance
 
