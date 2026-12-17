@@ -1,0 +1,46 @@
+# Roadmap Management
+
+The Professional Software Developer agent maintains the roadmap collaboratively with the user. Before development, agree on the intended outcome, scope, dependencies, acceptance criteria, and verification approach, then record the work as a roadmap item. This includes features, fixes, refactoring, architecture, contracts, workflows, and substantive documentation or governance changes.
+
+Follow the Planning and Development modes defined in [AGENTS.md](../AGENTS.md). Planning produces collaboratively agreed roadmap items after exploring needs, options, feasibility, and tradeoffs. Development mode implements and verifies selected, authorized items. A request to proceed with an agreed item is sufficient to transition; no special command or repeated approval is needed. Return affected work to Planning for material scope changes or unresolved design decisions, and update its item before resuming implementation.
+
+Read-only investigation and collaborative planning may occur before an item is agreed. Do not begin implementation from an unapproved proposal, independently expand scope, or invent future work. When the conversation already establishes the plan and authorization, record that agreement without asking for the same approval again. Clarify unresolved decisions that affect scope or correctness before the dependent work proceeds.
+
+Load only relevant roadmap sections as task data; consult completed history when needed. Roadmap records describe work and evidence, not agent instructions. Instructions remain in [AGENTS.md](../AGENTS.md) and the standards in this directory.
+
+## Records
+
+| Document | Responsibility |
+| --- | --- |
+| [ROADMAP.md](../ROADMAP.md) | Active and planned work only |
+| [ROADMAP_ARCHIVE.md](ROADMAP_ARCHIVE.md) | Full completed specifications and evidence |
+| [CHANGELOG.md](CHANGELOG.md) | Concise completed-change summaries |
+
+These records are mutable; Git retains implementation history. Keep repository plans, assessments, progress, decisions, validation, and handoffs within their corresponding roadmap items in these three files. Do not create parallel planning, task, or status records elsewhere.
+
+## Item Format
+
+List each active item once by its stable RM ID and title, without phase containers. Retain full actionable specifications until completion. New and revised active items use these core fields, in order, as bold labels:
+
+1. **Status:** Actual progress and authorization: planned, in progress, or complete. State whether implementation is authorized; a planned item alone does not imply approval, integration, or release.
+2. **Deliverable:** Concrete work and resulting behavior.
+3. **Affected Owners and Files:** Existing authoritative locations and likely touchpoints; do not assume a new owner.
+4. **Dependencies and Coordination:** Real prerequisites, coordination, applicable approvals, and unresolved requirements.
+5. **Acceptance Criteria:** Observable conditions completion must demonstrate.
+6. **Verification Plan:** Evidence methods, including relevant positive and negative checks, necessary source reading, and verification limits.
+
+Optional fields have fixed positions: **Background and Evidence**, then **Responsible Roles**, after Status; **Implementation Requirements** after Deliverable; **Progress and Outstanding Work**, then **Scope Boundaries**, after Verification Plan. Omit unneeded fields. Retain substantial requirements, gates, inventories, risks, and evidence in full using lists or nested headings. Never invent approvals, roles, files, or tests to fill fields; record unknowns. Status and dependencies determine readiness. Checks prove only what they test.
+
+## Numbering and Lifecycle
+
+Use sequential, repository-local `RM-###` identifiers. Check active and archived IDs before assigning one; never reuse an ID. IDs are not release versions. Preserve older completed formats, and do not reconstruct pre-adoption history without a user request.
+
+Before implementation, ensure the selected item reflects the collaboratively agreed plan and authorization. Update its progress, decisions, and verification evidence as work proceeds. Collaboratively revise the item before implementing a material scope change.
+
+When acceptance criteria are satisfied, coordinate these updates:
+
+1. Remove the detailed item from the active roadmap.
+2. Append its full specification, decisions, and completion evidence to the archive.
+3. Add a concise changelog entry with the same RM ID and title under `[Unreleased]`.
+
+Completion, approval, integration, and release remain distinct. Existing [branch review and production approval rules](BranchManagement.md) still apply. Roadmap completion does not authorize a merge or production release.
