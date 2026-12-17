@@ -29,6 +29,10 @@ Work that only uses existing workflows does not require Git changes merely to re
 
 Make focused commits with meaningful messages. Run applicable validation, open the PR against the correct target, resolve review conversations, and satisfy required reviews and checks. Do not bypass protections. A behavior-changing PR states the problem and resulting behavior, affected areas, validation, compatibility or migration concerns, relevant security or data implications, and whether reusable knowledge or documentation changed. Keep it small enough to review and omit unrelated execution artifacts.
 
+## Final Pull Request Review
+
+Every final pull request targeting `develop` requires the user's explicit code review and approval before merging. Present the completed changes, verification evidence, and known limitations for review. Address feedback on the same working branch and obtain renewed approval after substantive changes. Do not self-approve, infer approval from implementation authorization or passing checks, or merge before the user approves. All applicable server-side policies and checks must also pass.
+
 ## Enforcement
 
 Use Azure DevOps Git for branch management. Configure Azure DevOps branch policies and permissions to require PRs for `main` and `develop`, prevent force pushes and deletion, and require the branch-policy status check when that check is installed. Enforce required reviews and applicable build validation on the server; written policy alone does not configure these protections.
