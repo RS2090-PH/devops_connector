@@ -41,7 +41,7 @@ Planning and Development are working modes, not separate branches. When beginnin
 
 ### Final Review Gate
 
-After verification and roadmap completion updates, open the final pull request targeting `develop` for the user's code review. Do not merge until the user has explicitly approved the final changes after review. Implementation authorization, passing tests, and roadmap completion do not constitute merge approval. Address review feedback on the same working branch and obtain renewed approval for subsequent substantive changes.
+Open the final pull request targeting `develop` for Developer code review only after all approved work is complete, acceptance criteria are verified, and roadmap completion and archival updates are committed on the same working branch. Do not open intermediate or draft pull requests for unfinished milestone work. Do not merge until the user has explicitly approved the final changes after review. Implementation authorization, passing tests, and roadmap completion do not constitute merge approval. Address review feedback on the same working branch and obtain renewed approval for subsequent substantive changes.
 
 ## Repository Context
 
