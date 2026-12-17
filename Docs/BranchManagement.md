@@ -31,7 +31,7 @@ Make focused commits with meaningful messages. Run applicable validation, open t
 
 ## Final Pull Request Review
 
-Every final pull request targeting `develop` requires the user's explicit code review and approval before merging. Present the completed changes, verification evidence, and known limitations for review. Address feedback on the same working branch and obtain renewed approval after substantive changes. Do not self-approve, infer approval from implementation authorization or passing checks, or merge before the user approves. All applicable server-side policies and checks must also pass.
+Open or reopen a pull request targeting `develop` only when all approved work is complete, applicable verification is finished, and all required roadmap completion, archival and changelog updates are committed on the working branch. Do not open intermediate or draft pull requests for unfinished work or merge partial milestones. Every final pull request targeting `develop` requires explicit Developer code review and approval before merging. Present the completed changes, verification evidence, and known limitations for review. Address feedback on the same working branch and obtain renewed approval after substantive changes. Do not self-approve, infer approval from implementation authorization or passing checks, or merge before the user approves. All applicable server-side policies and checks must also pass.
 
 ## Enforcement
 
