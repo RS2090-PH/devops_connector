@@ -43,4 +43,4 @@ When acceptance criteria are satisfied, coordinate these updates:
 2. Append its full specification, decisions, and completion evidence to the archive.
 3. Add a concise changelog entry with the same RM ID and title under `[Unreleased]`.
 
-Completion, approval, integration, and release remain distinct. Existing [branch review and production approval rules](BranchManagement.md) still apply. Roadmap completion does not authorize a merge or production release.
+Completion, approval, integration, and release remain distinct. Existing [branch review and production approval rules](BranchManagement.md) still apply. Roadmap completion does not authorize a merge or production release. Submit the final pull request targeting `develop` for the user's code review and explicit approval before merging, in accordance with [Branch Management](BranchManagement.md).
