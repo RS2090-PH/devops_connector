@@ -1,5 +1,26 @@
 # Azure DevOps Connector
 
-A project to develop an MCP connector for managing Azure DevOps repositories.
+## Purpose
 
-See [Agent Instructions](AGENTS.md) and the [Roadmap](ROADMAP.md).
+Develop a high-performance MCP connector that enables ChatGPT to manage Azure DevOps Git repositories with capabilities comparable to the existing GitHub connector, supporting collaborative software development, repository governance, and roadmap-driven development without manual file transfers.
+
+## Objectives
+
+1. **Functional parity:** Evaluate the GitHub connector's repository management capabilities and implement Azure DevOps equivalents for repository discovery and metadata, directory traversal, file retrieval and code search, file creation/modification/deletion, branch management, atomic multi-file commits, commit history and comparison, and pull request creation, review, and completion.
+2. **Performance and efficiency:** Minimize repository operation latency through batching, bounded concurrency, connection reuse, efficient serialization, token caching, and fewer network round trips. Validate performance through measurable benchmarks.
+3. **Security and authentication:** Secure ChatGPT-to-connector and connector-to-Azure DevOps authentication, respect repository permissions and branch policies, and prevent unauthorized operations and credential exposure.
+4. **ChatGPT integration:** Provide a remotely accessible MCP server with reliable tool names, descriptions, input schemas, and response structures.
+5. **Maintainability and reliability:** Follow established coding standards and roadmap methodology; favor simple, testable architecture, appropriate error handling, observability, and concurrency management.
+6. **Deployment and operations:** Establish repeatable, cost-efficient Azure deployment, configuration, monitoring, versioning, and release management.
+
+## Scope
+
+The sole purpose of the connector is Azure DevOps Git repository management comparable to the GitHub connector. Azure Boards, Pipelines, Artifacts, Test Plans, and unrelated Azure DevOps services are outside scope.
+
+## Proposed Technology Stack
+
+C# and .NET 10, ASP.NET Core/Kestrel, official C# MCP SDK, Streamable HTTP, Azure DevOps REST API, Microsoft Entra ID, Azure Container Apps, Application Insights/OpenTelemetry, and xUnit. No persistent database or external caching service initially. These selections remain subject to compatibility, authentication, and hosting verification during planning.
+
+## Project Governance
+
+See [Agent Instructions](AGENTS.md), [Roadmap](ROADMAP.md), [Branch Management](Docs/BranchManagement.md), [Coding Standards](Docs/CodingStandards.md), and [Roadmap Management](Docs/RoadmapManagement.md).
