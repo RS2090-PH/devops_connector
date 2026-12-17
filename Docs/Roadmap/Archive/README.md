@@ -2,4 +2,4 @@
 
 Completed milestone specifications are stored in this directory by stable RM ID.
 
-No completed roadmap items recorded.
+- [RM-001 — GitHub Connector Capability Analysis](RM-001.md)
